@@ -36,6 +36,19 @@
 
   setupMotion();
   motionPreference.addEventListener("change", setupMotion);
+
+  const heroDescription = document.querySelector(".hero-description");
+  if (heroDescription && !motionPreference.matches) {
+    if (document.readyState === "complete") {
+      heroDescription.classList.add("is-revealing");
+    } else {
+      heroDescription.classList.add("is-awaiting-load");
+      window.addEventListener("load", () => {
+        heroDescription.classList.replace("is-awaiting-load", "is-revealing");
+      }, { once: true });
+    }
+  }
+
   window.addEventListener("load", () => {
     if (aosInitialized) window.AOS.refresh();
   }, { once: true });
